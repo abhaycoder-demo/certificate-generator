@@ -96,12 +96,9 @@ def get_video_id(url):
 
 
 # =========================================================
-# GET TRANSCRIPT
-# =========================================================
-
-def get_transcript(video_id):
-
+# GET TRANSCRIPTdef get_transcript(video_id):
     try:
+        print(f"Fetching transcript for: {video_id}")
 
         api = YouTubeTranscriptApi()
 
@@ -111,22 +108,18 @@ def get_transcript(video_id):
         )
 
         text = " ".join(
-            item.text
-            for item in transcript
+            item.text for item in transcript
         )
+
+        print(f"Transcript fetched successfully: {len(text)} characters")
 
         return text.strip()
 
-
     except Exception as e:
-
-        print(
-            "Transcript Error:",
-            e
-        )
+        print("Transcript Error Type:", type(e).__name__)
+        print("Transcript Error Details:", repr(e))
 
         return None
-
 
 # =========================================================
 # GENERATE AI QUESTIONS

@@ -4,3 +4,4 @@ python-dotenv
 google-genai
 youtube-transcript-api
 pydantic
+youtube-transcript-api==1.2.4
