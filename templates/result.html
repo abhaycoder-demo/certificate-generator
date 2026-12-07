@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillProof Certificate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="certificate-page">
+
+    {% if passed %}
+
+    <div class="certificate">
+
+        <div class="certificate-top">
+            <div class="brand">SKILL<span>PROOF</span></div>
+            <div class="cert-label">CERTIFICATE</div>
+        </div>
+
+        <div class="certificate-content">
+
+            <p class="small-text">
+                CERTIFICATE OF COMPLETION
+            </p>
+
+            <h1>Certificate of Achievement</h1>
+
+            <p class="presented">
+                This certificate is proudly presented to
+            </p>
+
+            <h2 class="student-name">
+                {{ name }}
+            </h2>
+
+            <div class="line"></div>
+
+            <p class="completion-text">
+                for successfully completing the SkillProof assessment
+                and demonstrating knowledge in
+            </p>
+
+           <h2 class="course-name">
+    {{ course_title }}
+</h2>
+
+            <div class="details-grid">
+
+                <div>
+                    <span>LEARNING SOURCE</span>
+                    <strong>YouTube</strong>
+                </div>
+
+                <div>
+                    <span>ASSESSMENT SCORE</span>
+                    <strong>{{ percentage }}%</strong>
+                </div>
+
+                <div>
+                    <span>ISSUE DATE</span>
+                    <strong>{{ issue_date }}</strong>
+                </div>
+
+                <div>
+                    <span>CERTIFICATE ID</span>
+                    <strong>{{ certificate_id }}</strong>
+                </div>
+
+            </div>
+
+            <div class="certificate-footer">
+
+                <div class="signature">
+                    <div class="signature-line"></div>
+                    <p>SkillProof</p>
+                    <small>Authorized Signature</small>
+                </div>
+
+                <div class="seal">
+                    <div class="seal-inner">
+                        ✓
+                        <small>VERIFIED</small>
+                    </div>
+                </div>
+
+                <div class="signature">
+                    <div class="signature-line"></div>
+                    <p>SkillProof Team</p>
+                    <small>Certification Authority</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="print-btn" onclick="window.print()">
+        🖨 Print / Save Certificate
+    </button>
+
+    {% else %}
+
+    <div class="failed">
+
+        <h1>Assessment Not Passed ❌</h1>
+
+        <p>
+            Your score is
+            <strong>{{ percentage }}%</strong>
+        </p>
+
+        <p>
+            You need at least <strong>70%</strong>
+            to receive the certificate.
+        </p>
+
+        <a href="/">Try Again</a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

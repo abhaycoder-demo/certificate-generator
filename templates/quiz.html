@@ -1,0 +1,446 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SkillProof AI Assessment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        }
+
+        .quiz-container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.10);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .student-info {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        /* TIMER */
+
+        .timer-box {
+            position: sticky;
+            top: 15px;
+            z-index: 10;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: #111827;
+            color: white;
+
+            padding: 14px 20px;
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        #timer {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* PROGRESS */
+
+        .progress-section {
+            margin-bottom: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #progress {
+            height: 100%;
+            width: 0%;
+            background: #2563eb;
+            transition: width 0.3s ease;
+        }
+
+        /* QUESTIONS */
+
+        .question {
+            background: #f8fafc;
+            padding: 22px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .question h3 {
+            margin-top: 0;
+            color: #111827;
+        }
+
+        .option {
+            display: block;
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        /* SUBMIT */
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .warning {
+            color: #dc2626;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="quiz-container">
+
+    <div class="header">
+
+        <h1>🧠 SkillProof AI Assessment</h1>
+
+        <p>
+            Test your knowledge from the selected learning content.
+        </p>
+
+    </div>
+
+
+    <div class="student-info">
+
+        <p>
+            👤 Student:
+            <strong>{{ name }}</strong>
+        </p>
+
+        <p>
+            📚 Course:
+            <strong>{{ course_title }}</strong>
+        </p>
+
+    </div>
+
+
+    <!-- TIMER -->
+
+    <div class="timer-box">
+
+        <span>⏱️ Time Remaining</span>
+
+        <span id="timer">10:00</span>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-section">
+
+        <div class="progress-info">
+
+            <span>
+                Quiz Progress
+            </span>
+
+            <span id="progressText">
+                0 / {{ questions|length }}
+            </span>
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div id="progress"></div>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST"
+          action="{{ url_for('result') }}"
+          id="quizForm">
+
+
+        {% for q in questions %}
+
+        {% set q_index = loop.index0 %}
+
+
+        <div class="question">
+
+            <h3>
+
+                {{ loop.index }}.
+                {{ q.question }}
+
+            </h3>
+
+
+            {% for option in q.options %}
+
+            <label class="option">
+
+                <input
+                    type="radio"
+                    name="q{{ q_index }}"
+                    value="{{ option }}"
+                    required
+                >
+
+                {{ option }}
+
+            </label>
+
+            {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+
+        <button type="submit"
+                class="submit-btn">
+
+            Submit AI Assessment 🚀
+
+        </button>
+
+
+    </form>
+
+</div>
+
+
+<script>
+
+    // ==========================================
+    // TIMER
+    // ==========================================
+
+    let timeLeft = 10 * 60;
+
+    const timerElement =
+        document.getElementById("timer");
+
+
+    const timer = setInterval(function () {
+
+        let minutes =
+            Math.floor(timeLeft / 60);
+
+        let seconds =
+            timeLeft % 60;
+
+
+        seconds =
+            seconds < 10
+            ? "0" + seconds
+            : seconds;
+
+
+        timerElement.innerText =
+            minutes + ":" + seconds;
+
+
+        if (timeLeft <= 60) {
+
+            timerElement.classList.add("warning");
+
+        }
+
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            alert(
+                "Time is over! Your quiz will be submitted."
+            );
+
+            document.getElementById(
+                "quizForm"
+            ).submit();
+
+        }
+
+
+        timeLeft--;
+
+    }, 1000);
+
+
+
+    // ==========================================
+    // PROGRESS BAR
+    // ==========================================
+
+    const questions =
+        document.querySelectorAll(
+            'input[type="radio"]'
+        );
+
+
+    const totalQuestions =
+        {{ questions|length }};
+
+
+    function updateProgress() {
+
+        let answered = 0;
+
+
+        for (
+            let i = 0;
+            i < totalQuestions;
+            i++
+        ) {
+
+            const selected =
+                document.querySelector(
+                    `input[name="q${i}"]:checked`
+                );
+
+
+            if (selected) {
+
+                answered++;
+
+            }
+
+        }
+
+
+        const percentage =
+            (answered / totalQuestions) * 100;
+
+
+        document.getElementById(
+            "progress"
+        ).style.width =
+            percentage + "%";
+
+
+        document.getElementById(
+            "progressText"
+        ).innerText =
+            answered +
+            " / " +
+            totalQuestions;
+
+    }
+
+
+    questions.forEach(function (radio) {
+
+        radio.addEventListener(
+            "change",
+            updateProgress
+        );
+
+    });
+
+
+    // Prevent accidental double submit
+
+    document.getElementById(
+        "quizForm"
+    ).addEventListener(
+        "submit",
+        function () {
+
+            clearInterval(timer);
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>
+```

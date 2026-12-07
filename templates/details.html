@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Student Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Enter Your Details</h1>
+
+    <p>
+        Your details are required before starting
+        the AI assessment.
+    </p>
+
+
+    {% if error %}
+
+    <div class="error">
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Your Full Name"
+            required
+        >
+
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required
+        >
+
+
+        <input
+            type="hidden"
+            name="video_url"
+            value="{{ video_url }}"
+        >
+
+
+        <button type="submit">
+
+            Generate AI Quiz 🤖
+
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

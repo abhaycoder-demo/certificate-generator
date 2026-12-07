@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillProof - Learn & Get Certified</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">SkillProof</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#">Verify Certificate</a>
+        </div>
+    </nav>
+
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                FREE LEARNING CERTIFICATION
+            </div>
+
+            <h1>
+                Learn from YouTube.<br>
+                <span>Prove Your Skills.</span>
+            </h1>
+
+            <p>
+                Watch an educational YouTube video, take an
+                AI-generated assessment and earn a verifiable
+                certificate for free.
+            </p>
+
+            <form method="POST">
+
+                <input
+                    type="url"
+                    name="video_url"
+                    placeholder="Paste your YouTube video URL"
+                    required
+                >
+
+                <button type="submit">
+                    Analyze Video →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <section class="features">
+
+        <div class="feature-card">
+            <h3>🎥 Learn</h3>
+            <p>
+                Learn from educational content available on YouTube.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤖 AI Assessment</h3>
+            <p>
+                AI automatically generates questions from the learning
+                content.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🏆 Get Certified</h3>
+            <p>
+                Pass the assessment and receive your free certificate.
+            </p>
+        </div>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 SkillProof. Learn. Prove. Grow.</p>
+    </footer>
+
+</body>
+
+</html>
