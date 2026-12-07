@@ -1,5 +1,6 @@
 Flask
-youtube-transcript-api
-google-genai
-pydantic
+gunicorn
 python-dotenv
+google-genai
+youtube-transcript-api
+pydantic
