@@ -31,6 +31,8 @@ It helps users generate certificates after completing a course assessment, makin
 ## 💻 GitHub Repository
 
 
+https://github.com/abhaycoder-demo/certificate-generator
+
 
 ## ⚙️ Installation
 
