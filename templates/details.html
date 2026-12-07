@@ -1,13 +1,12 @@
+
 <!DOCTYPE html>
 <html>
 
 <head>
-
     <title>Student Details</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
-
 </head>
 
 <body>
@@ -21,17 +20,11 @@
         the AI assessment.
     </p>
 
-
     {% if error %}
-
     <div class="error">
-
         {{ error }}
-
     </div>
-
     {% endif %}
-
 
     <form method="POST">
 
@@ -42,7 +35,6 @@
             required
         >
 
-
         <input
             type="email"
             name="email"
@@ -50,18 +42,28 @@
             required
         >
 
-
         <input
             type="hidden"
             name="video_url"
             value="{{ video_url }}"
         >
 
+        <h3>Paste YouTube Transcript</h3>
+
+        <p>
+            Copy the video's transcript from YouTube
+            and paste it below.
+        </p>
+
+        <textarea
+            name="transcript_text"
+            placeholder="Paste your YouTube transcript here..."
+            rows="8"
+            style="width:100%; padding:12px; box-sizing:border-box; margin-bottom:15px;"
+        ></textarea>
 
         <button type="submit">
-
             Generate AI Quiz 🤖
-
         </button>
 
     </form>
@@ -69,5 +71,4 @@
 </div>
 
 </body>
-
 </html>
